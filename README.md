@@ -2,9 +2,11 @@
 
 InternTrack is a full-stack **MERN** (MongoDB, Express.js, React + Vite, Node.js) web application that helps students record, track, search, filter, and manage their internship applications in one clean SaaS-style dashboard.
 
+**Live Repository:** https://github.com/Mahek3115/InternTrack
+
 ---
 
-## Key Features
+## Key Features & Functionality
 
 - **Dashboard Overview**: Real-time application statistics aggregated directly from MongoDB (`Total Applications`, `Applied`, `Interview Scheduled`, `Selected`, and `Rejected`), a visual pipeline breakdown bar, and the 5 most recent applications.
 - **Add & Edit Internships**: Reusable validated form capturing Company Name, Job Role, Application Date, Location, Work Mode (`Remote`, `On-site`, `Hybrid`), Stipend, Application Status, and Notes.
@@ -12,19 +14,80 @@ InternTrack is a full-stack **MERN** (MongoDB, Express.js, React + Vite, Node.js
   - Toggle between **Table** and **Card** layouts.
   - Debounced **search** by company name or job role (case-insensitive, safe regex escaping).
   - **Filter** by application status using either quick pills or the dropdown menu.
-  - **Edit** any existing application inline via `/edit/:id`.
+  - **Edit** any existing application via `/edit/:id`.
   - **Delete** applications with a confirmation modal dialog.
 - **Modern Responsive UI**: Collapsible sidebar on mobile, sticky topbar with live API/database connection indicator, loading states, empty states, error banners with retry, and toast notifications.
-- **Production-Friendly Backend**: Express REST API with Mongoose schema validation, dedicated request validation middleware, ObjectId checking, centralized error handling, CORS configuration, and environment-based MongoDB credentials.
+- **Backend REST API**: Express API with Mongoose schema validation, dedicated request validation middleware, ObjectId checking, centralized error handling, CORS configuration, and environment-based MongoDB credentials.
 
 ---
 
-## Project Structure
+## Technologies Used
+
+| Layer | Technologies |
+| --- | --- |
+| **Frontend** | React 18, Vite 6, React Router DOM, Axios, Lucide React, HTML5, CSS3, JavaScript |
+| **Backend** | Node.js, Express.js, CORS, `dotenv` |
+| **Database** | MongoDB (Atlas / Local), Mongoose ODM |
+| **Version Control** | Git & GitHub |
+| **AI Review Tool** | Code0 (CodeZero VS Code Extension) |
+
+---
+
+## Screenshots
+
+### 1. Dashboard Overview
+Displays live KPI cards aggregated from MongoDB, the application pipeline distribution bar, recent applications, and the live **API & DB Connected** status badge.
+
+![InternTrack Dashboard](./screenshots/dashboard.jpg)
+
+### 2. Add Internship & Form Validation
+Validates required fields (`Company Name`, `Job Role`, `Location`, `Application Date`) with clear inline error feedback before sending requests to the backend.
+
+![Add Internship Validation](./screenshots/add-internship-validation.jpg)
+
+### 3. Manage Applications (Table / Card Views, Search & Filter)
+Supports searching by company or role, filtering by status via dropdown or quick pills, switching between Table and Card views, and triggering Edit or Delete actions.
+
+![Manage Applications](./screenshots/manage-applications.jpg)
+
+### 4. Edit Internship Application
+Pre-loads existing application details from MongoDB by ID (`/edit/:id`) so students can update status, stipend, location, work mode, or notes.
+
+![Edit Internship](./screenshots/edit-internship.jpg)
+
+---
+
+## Application Architecture
+
+InternTrack follows a clean separation of concerns between the React frontend, Express REST API backend, and MongoDB database:
 
 ```text
-internship/
+React + Vite Frontend (localhost:5173)
+        │  Axios HTTP requests (JSON)
+        ▼
+Express.js REST API (localhost:5000/api)
+  ├── Routes       (/api/health, /api/internships, /api/internships/stats, /:id)
+  ├── Middleware   (Input validation, ObjectId check, 404 & error handler)
+  └── Controllers  (CRUD operations & MongoDB aggregation)
+        │  Mongoose ODM
+        ▼
+MongoDB Database (Atlas / Local)
+  └── internships collection
+```
+
+### Project Structure
+
+```text
+InternTrack/
 ├── .gitignore
 ├── README.md
+├── CODE0-ACTIVITIES.md                    # Code0 development & review activity log
+├── TESTING.md                             # Manual testing documentation (10 scenarios)
+├── screenshots/                           # Application screenshots
+│   ├── dashboard.jpg
+│   ├── add-internship-validation.jpg
+│   ├── manage-applications.jpg
+│   └── edit-internship.jpg
 ├── backend/
 │   ├── .env.example
 │   ├── .gitignore
@@ -92,7 +155,7 @@ internship/
 ### 1. Clone the repository
 ```bash
 git clone https://github.com/Mahek3115/InternTrack.git
-cd internship
+cd InternTrack
 ```
 
 ### 2. Configure and install the Backend
@@ -180,6 +243,8 @@ npm run preview
 
 ## Basic API Testing (cURL Examples)
 
+See [TESTING.md](./TESTING.md) for all 10 documented test scenarios and results.
+
 ### 1. Health Check
 ```bash
 curl http://localhost:5000/api/health
@@ -241,16 +306,22 @@ curl -X POST http://localhost:5000/api/internships \
 
 ---
 
-## Git & GitHub Setup
+## AI Development Experience – Code0
 
-```bash
-git init
-git add .
-git commit -m "Initial commit: InternTrack MERN application"
-git branch -M main
-git remote add origin https://github.com/<your-username>/interntrack.git
-git push -u origin main
-```
+Code0 VS Code Extension was used during the development and review of InternTrack.
+
+### Development Activities
+
+1. **Project Architecture Analysis:** Used Code0 to review the project structure and understand the interaction between frontend, backend, and database.
+2. **CRUD Operations Analysis:** Used Code0 to review Create, Read, Update, and Delete operations and understand the API flow.
+3. **Validation and Error Handling Review:** Used Code0 to examine form validation, API responses, invalid inputs, and error handling.
+4. **Testing Plan Preparation:** Used Code0 to prepare a testing plan covering 10 scenarios, including CRUD, validation, API errors, MongoDB connectivity, and frontend behavior.
+
+### Independent Verification
+
+I independently ran the application, checked MongoDB connectivity, tested application workflows, and reviewed API responses using browser testing, PowerShell, and cURL.
+
+See [CODE0-ACTIVITIES.md](./CODE0-ACTIVITIES.md) for activity details and [TESTING.md](./TESTING.md) for the full test results table.
 
 ---
 
