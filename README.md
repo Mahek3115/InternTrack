@@ -91,7 +91,7 @@ internship/
 
 ### 1. Clone the repository
 ```bash
-git clone <your-repo-url>
+git clone https://github.com/Mahek3115/InternTrack.git
 cd internship
 ```
 
