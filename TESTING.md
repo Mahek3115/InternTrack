@@ -27,6 +27,13 @@ Manual testing was performed to verify the main features, validation, error hand
 - MongoDB Atlas
 - Code0 (CodeZero VS Code Extension)
 
+## Known Limitations
+
+- **Single-user scope:** No authentication or multi-user accounts are included in this version.
+- **No automated test suite:** Verification is currently documented via manual browser testing, PowerShell, and `cURL` rather than an automated Jest/Vitest suite.
+- **No pagination or export:** All matching records load in a single view, and CSV/PDF export is not yet implemented.
+- **External database required:** The backend requires a reachable MongoDB instance (Atlas or local) configured via `backend/.env`.
+
 ## Conclusion
 
 All 10 documented test scenarios were completed. The application was checked for CRUD operations, validation, API error handling, database connectivity, and frontend behavior when the backend was unavailable.

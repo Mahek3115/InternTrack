@@ -6,6 +6,17 @@ InternTrack is a full-stack **MERN** (MongoDB, Express.js, React + Vite, Node.js
 
 ---
 
+## Problem Statement & User Workflows
+
+Students applying to multiple internships often lose track of roles, deadlines, work modes, stipends, interview stages, and follow-up notes across scattered spreadsheets and emails. **InternTrack** centralizes every application in a single MongoDB-backed dashboard with clear status tracking.
+
+**Core User Workflows:**
+1. **Track Progress (Dashboard):** View total applications, counts by stage (`Applied`, `Interview Scheduled`, `Selected`, `Rejected`), pipeline breakdown bar, and recent applications.
+2. **Record an Application (Add Internship):** Submit a validated form with company, role, date, location, work mode, stipend, status, and notes.
+3. **Manage Pipeline (Applications):** Search by company or role, filter by status, switch between Table and Card views, edit details (`/edit/:id`), and delete records with a confirmation modal.
+
+---
+
 ## Key Features & Functionality
 
 - **Dashboard Overview**: Real-time application statistics aggregated directly from MongoDB (`Total Applications`, `Applied`, `Interview Scheduled`, `Selected`, and `Rejected`), a visual pipeline breakdown bar, and the 5 most recent applications.
@@ -308,20 +319,41 @@ curl -X POST http://localhost:5000/api/internships \
 
 ## AI Development Experience – Code0
 
-Code0 VS Code Extension was used during the development and review of InternTrack.
+[Code0 VS Code Extension](https://marketplace.visualstudio.com/items?itemName=frigga.code0) was used during the development and review of InternTrack.
 
 ### Development Activities
 
-1. **Project Architecture Analysis:** Used Code0 to review the project structure and understand the interaction between frontend, backend, and database.
-2. **CRUD Operations Analysis:** Used Code0 to review Create, Read, Update, and Delete operations and understand the API flow.
-3. **Validation and Error Handling Review:** Used Code0 to examine form validation, API responses, invalid inputs, and error handling.
-4. **Testing Plan Preparation:** Used Code0 to prepare a testing plan covering 10 scenarios, including CRUD, validation, API errors, MongoDB connectivity, and frontend behavior.
+1. **Project Architecture Analysis**
+   - *How it helped:* Reviewed the folder structure and traced how the React frontend, Express backend, middleware, controllers, and MongoDB database connect.
+   - *Independently verified:* Followed live API calls from Axios to Express routes and Mongoose while running both servers locally.
+   - *Outcome:* Clear separation of concerns documented across `frontend/` and `backend/`.
 
-### Independent Verification
+2. **CRUD Operations Analysis**
+   - *How it helped:* Reviewed Create, Read, Update, and Delete handlers and REST endpoint flows.
+   - *Independently verified:* Tested full CRUD operations in the browser against MongoDB Atlas and checked responses via PowerShell and `cURL`.
+   - *Outcome:* Verified persistent database storage and real-time dashboard statistics.
 
-I independently ran the application, checked MongoDB connectivity, tested application workflows, and reviewed API responses using browser testing, PowerShell, and cURL.
+3. **Validation and Error Handling Review**
+   - *How it helped:* Examined form validation, backend validation middleware, invalid IDs, malformed JSON handling, and API error responses.
+   - *Independently verified:* Triggered client-side validation errors, sent malformed/invalid API requests (`400`/`404`/`503`), and verified frontend behavior when the backend is offline.
+   - *Outcome:* Consistent validation and graceful error handling without app crashes.
 
-See [CODE0-ACTIVITIES.md](./CODE0-ACTIVITIES.md) for activity details and [TESTING.md](./TESTING.md) for the full test results table.
+4. **Testing Plan Preparation**
+   - *How it helped:* Organized a 10-scenario testing plan covering CRUD, search/filter, validation, API errors, MongoDB connectivity, and frontend resilience.
+   - *Independently verified:* Executed all 10 scenarios manually using browser testing, PowerShell, `cURL`, and MongoDB Atlas.
+   - *Outcome:* Documented results (`TC-01` to `TC-10`) in [TESTING.md](./TESTING.md).
+
+See [CODE0-ACTIVITIES.md](./CODE0-ACTIVITIES.md) for the full activity log.
+
+---
+
+## Known Limitations
+
+- **Single-user scope:** Authentication and multi-user accounts are intentionally out of scope for this MVP.
+- **No automated test runner:** Tests were executed manually via browser, PowerShell, and `cURL` (no Jest/Vitest suite yet).
+- **No pagination or export:** Suitable for typical student application lists; pagination and CSV export can be added later.
+- **No interview reminders:** Email/calendar notifications are not yet implemented.
+- **Database dependency:** Requires a running MongoDB instance or Atlas cluster configured in `backend/.env` (no mock data fallback).
 
 ---
 
